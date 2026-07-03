@@ -235,6 +235,7 @@ docker image rm kali:latest     # removes the image
 | Setup wizard loops | Wipe and redo: `docker compose down -v && docker compose up -d` |
 | Forgot password | `docker exec -it kali bash scripts/reset-password.sh` |
 | Autonomous daemons not finding files (`FileNotFoundError` in cron logs) | Some daemons still use the maintainer's original `/home/kali/.openclaw` path. Docker handles this automatically. On native installs the launcher does too if you're user `kali`. If you're a different user, run: `sudo mkdir -p /home/kali && sudo ln -sf "$PWD" /home/kali/.openclaw` (from your kali/ checkout). Being cleaned up in v10.8. |
+| **Windows: container restarts with `env: 'bash\r': No such file or directory`** | Line-ending mismatch. Git-for-Windows converted shell scripts to CRLF on clone. **Fix (v10.7.6+):** the repo now ships a `.gitattributes` that prevents this. If you already cloned before v10.7.6, run: `docker compose down -v` then `git pull && git rm --cached -r . && git reset --hard HEAD && docker compose up -d --build`. Or simpler: delete the folder, re-clone, `docker compose up -d`. |
 
 ---
 

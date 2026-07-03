@@ -258,7 +258,7 @@ require_once __DIR__ . '/version.php';
   // topbar, this modal, the login footer, and the chat sidebar all update
   // from that one file.
   window.KALI_DASHBOARD_VERSION      = <?= json_encode(KALI_VERSION_DISPLAY) ?>;
-  window.KALI_DASHBOARD_VERSION_DATE = 'June 2, 2026';
+  window.KALI_DASHBOARD_VERSION_DATE = 'July 3, 2026';
 
   // Version history — newest first. Each entry is rendered as a
   // collapsible card in the "Previous versions" section of the modal.

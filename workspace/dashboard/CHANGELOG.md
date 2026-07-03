@@ -2,6 +2,31 @@
 
 All notable changes to the Kali Dashboard.
 
+## [10.7.6] - 2026-07-03 — Hotfix: CRLF line-ending fix for Windows clones
+
+### 🐛 BUG FIX — Docker container failed to start on Windows
+
+**Symptom** (Windows Docker Desktop users):
+```
+kali  | env: 'bash\r': No such file or directory
+kali  | env: use -[v]S to pass options in shebang lines
+```
+Container stuck in `Restarting (127)` loop, never came up.
+
+**Root cause:** Git for Windows defaults `core.autocrlf=true`, which silently converts LF → CRLF on checkout. When `docker/entrypoint.sh` (a Unix shell script) got cloned on Windows, its shebang became `#!/usr/bin/env bash\r\n`. Inside the Linux container, `bash` doesn't exist — but `bash\r` sure doesn't either. Container exits with code 127 on every restart.
+
+**Fix:** Added `.gitattributes` at the repo root that forces `eol=lf` on every text file that must stay Unix-native (shell scripts, PHP, Python, YAML, JSON, Markdown, systemd services, Dockerfile, docker-compose.yml, VERSION, LICENSE, etc.). Binary files (images, archives, fonts, media) are explicitly marked `binary` so Git never touches them.
+
+Effect for future clones on any OS: `git clone` produces LF line endings for all shipped code, and the Docker build + run work identically on Linux, Mac, and Windows.
+
+**Effect for users who already cloned pre-v10.7.6 on Windows:**
+- After `git pull`, run: `git rm --cached -r . && git reset --hard HEAD` (renormalizes with the new attributes)
+- Then: `docker compose down -v && docker compose up -d --build`
+
+Or, cleaner: `docker compose down -v && cd .. && rm -rf kali && git clone https://github.com/Andromiks/kali.git && cd kali && docker compose up -d`.
+
+Added a Troubleshooting row in `HowToInstall.md` documenting this recovery path.
+
 ## [10.7.5] - 2026-06-02 — Kali Linux Docker Default + Windows Native Retired (Kiro Session)
 
 ### 🐳 NEW — Docker on `kalilinux/kali-rolling`
