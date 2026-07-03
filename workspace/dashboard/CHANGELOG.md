@@ -2,6 +2,34 @@
 
 All notable changes to the Kali Dashboard.
 
+## [10.7.7] - 2026-07-03 — Hotfix: bulletproof CRLF fix in the Docker build itself
+
+### 🐛 BUG FIX — v10.7.6's .gitattributes wasn't enough
+
+The `.gitattributes` file added in v10.7.6 was supposed to force LF line endings on shell scripts at clone time. Turns out that on some Windows Git configurations (aggressive `core.autocrlf=true` overrides, WSL-vs-native quirks, or Git 2.x edge cases), `.gitattributes` gets **silently ignored** for files whose `text=auto` detection is inconclusive. The `docker/entrypoint.sh` still checked out with CRLF, container still exited with `env: 'bash\r': No such file or directory`.
+
+### The fix that actually works
+
+Instead of relying on Git behaving correctly on the user's machine, we normalize line endings **inside the Docker build itself**. Right after `COPY . /app`, the Dockerfile now runs:
+
+```
+RUN find /app -type f \( -name "*.sh" -o -name "*.py" -o -name "*.php" ... \) \
+    -exec sed -i 's/\r$//' {} \;
+```
+
+This strips any trailing `\r` from every interpreted / config file **before** they get executed. Bulletproof: works whether the user cloned on Linux, Mac, WSL, native Windows Git, or downloaded a ZIP from the GitHub Releases page. Binary files (PNG/JPG/PDF/tar/zip/db/etc.) are excluded by the file-name filter.
+
+The `.gitattributes` from v10.7.6 stays in place — it's still the right hygiene for native installs, where `docker build` doesn't run. Docker installs now bypass the issue entirely.
+
+**Upgrade path for anyone still stuck on the CRLF error:**
+```
+docker compose down -v
+git pull
+docker compose up -d --build   # the --build is critical — needs to re-run the normalization step
+```
+
+Or fresh clone as before.
+
 ## [10.7.6] - 2026-07-03 — Hotfix: CRLF line-ending fix for Windows clones
 
 ### 🐛 BUG FIX — Docker container failed to start on Windows

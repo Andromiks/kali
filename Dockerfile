@@ -61,6 +61,37 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 COPY . /app
 
+# Normalize line endings — Git for Windows silently converts LF → CRLF on
+# checkout when `core.autocrlf=true` (its default). When those CRLF files
+# get copied into this Linux container, bash chokes on `\r` in shebang
+# lines ("env: 'bash\r': No such file or directory") and the container
+# exits with code 127.
+#
+# We strip trailing `\r` from every interpreted/config file inside the
+# image so the build is bulletproof — regardless of whether the user
+# cloned on Linux, Mac, WSL, native Windows Git, or downloaded a ZIP.
+# Binary files (PNG/JPG/PDF/tar/zip/woff/wav/mp3/mp4/db/sqlite) are left
+# alone. Requires `sed` which coreutils brings in.
+RUN find /app -type f \( \
+        -name "*.sh"       -o -name "*.py"       -o -name "*.php" \
+        -o -name "*.yml"   -o -name "*.yaml"     -o -name "*.json" \
+        -o -name "*.service" -o -name "*.timer"  -o -name "*.conf" \
+        -o -name "*.md"    -o -name "*.ini"      -o -name "*.cfg" \
+        -o -name "*.toml"  -o -name "*.env"      -o -name "*.env.*" \
+        -o -name "*.sql"   -o -name "*.js"       -o -name "*.mjs" \
+        -o -name "*.ts"    -o -name "*.css"      -o -name "*.html" \
+        -o -name "Dockerfile" -o -name "VERSION" -o -name "LICENSE" \
+        -o -name ".gitattributes" \
+    \) -exec sed -i 's/\r$//' {} \; 2>/dev/null || true
+
+# Also strip \r from unextension files that need to be Unix-shell-runnable
+# (the bundled `kali` CLI, entrypoints, etc.)
+RUN [ -f /app/workspace/_kali_independence/bin/kali ] && \
+      sed -i 's/\r$//' /app/workspace/_kali_independence/bin/kali || true
+RUN [ -f /app/docker/entrypoint.sh ] && \
+      sed -i 's/\r$//' /app/docker/entrypoint.sh || true
+RUN [ -f /app/start.sh ] && sed -i 's/\r$//' /app/start.sh || true
+
 # Make the bundled `kali` CLI executable (tar/clone can strip the bit).
 RUN if [ -f /app/workspace/_kali_independence/bin/kali ]; then \
         chmod +x /app/workspace/_kali_independence/bin/kali || true; \
