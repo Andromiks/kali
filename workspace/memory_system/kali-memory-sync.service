@@ -1,0 +1,16 @@
+[Unit]
+Description=Kali Unified Memory Sync Daemon
+After=network.target
+
+[Service]
+Type=simple
+User=kali
+WorkingDirectory=/home/kali/.openclaw/workspace/memory_system
+ExecStart=/usr/bin/python3 /home/kali/.openclaw/workspace/memory_system/unified_memory_sync.py --daemon
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

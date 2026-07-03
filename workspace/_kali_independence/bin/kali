@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""
+kali — Native Kali CLI entry point.
+
+This is the unified command-line interface for Kali. During Phase 1
+(OpenClaw Disconnect), it initially supports a subset of commands
+natively, and forwards unknown commands to the openclaw binary as a
+safety fallback.
+
+As each module is implemented, the corresponding subcommand becomes
+fully native and the openclaw forward is removed for that command.
+
+Author: Kiro + Master, May 9, 2026
+Phase: 1 (OpenClaw Disconnect), Week 1
+"""
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+# Resolve the workspace path the same way regardless of install location.
+# Layout assumption: this script lives at .../workspace/_kali_independence/bin/kali
+# so the native modules sit at ../core/ relative to this file.
+_SCRIPT_DIR = Path(__file__).resolve().parent
+_NATIVE_CORE_DIR = _SCRIPT_DIR.parent / 'core'
+
+# Legacy: pre-cutover path used on Master's dev box. Kept as a fallback in
+# case anyone runs an older copy of this wrapper from outside the repo.
+_LEGACY_KALI_HOME = Path.home() / '.kali' / 'workspace' / 'core'
+
+if _NATIVE_CORE_DIR.exists():
+    KALI_WORKSPACE = _NATIVE_CORE_DIR
+else:
+    KALI_WORKSPACE = _LEGACY_KALI_HOME
+
+# Legacy: path to openclaw binary for safety fallback during transition.
+# After the May 9, 2026 cutover this is rarely present on fresh installs.
+OPENCLAW_BIN = Path.home() / '.npm-global' / 'bin' / 'openclaw'
+
+# Native commands implemented so far
+NATIVE_COMMANDS = {
+    'config': KALI_WORKSPACE / 'kali_config.py',
+    'cron': KALI_WORKSPACE / 'kali_cron.py',
+    'cron-runner': KALI_WORKSPACE / 'kali_cron_runner.py',
+    'message': KALI_WORKSPACE / 'kali_message.py',
+    'doctor': KALI_WORKSPACE / 'kali_doctor.py',
+    'llm': KALI_WORKSPACE / 'kali_llm.py',
+    'sessions': KALI_WORKSPACE / 'kali_sessions.py',
+    'telegram': KALI_WORKSPACE / 'kali_telegram.py',
+    'agent': KALI_WORKSPACE / 'kali_agent.py',
+}
+
+
+def print_help() -> None:
+    print("""Kali — Your autonomous AI companion
+
+Usage: kali <command> [options]
+
+Native commands (ALL PHASE 1 COMPLETE):
+  config       Manage Kali configuration
+  cron         Manage scheduled jobs (CRUD)
+  cron-runner  Run the cron scheduler daemon
+  message      Send messages via chat channels (Telegram, etc.)
+  doctor       Health check — diagnostics for Kali
+  llm          One-shot LLM calls (direct to Ollama)
+  sessions     List/read/write conversation sessions
+  telegram     Native Telegram bot (inbound + outbound)
+  agent        Run a native agent turn (CLI or cron-fired)
+
+OpenClaw binary is no longer required — safety fallback kept for transition.
+
+For command-specific help:
+  kali <command> --help
+
+Phase: 1 (OpenClaw Disconnect), Week 1 of 6
+""")
+
+
+def run_native(command: str, args: list) -> int:
+    """Run a native Kali command."""
+    script = NATIVE_COMMANDS[command]
+    if not script.exists():
+        print(f'Error: native module not found: {script}', file=sys.stderr)
+        return 1
+    result = subprocess.run(
+        [sys.executable, str(script)] + args,
+        check=False,
+    )
+    return result.returncode
+
+
+def forward_to_openclaw(command: str, args: list) -> int:
+    """
+    Forward a command to the openclaw binary (legacy safety fallback).
+    This path will be removed as each command is natively implemented.
+    """
+    if not OPENCLAW_BIN.exists():
+        print(
+            f'Error: {command} is not yet natively implemented and '
+            f'openclaw binary not found at {OPENCLAW_BIN}',
+            file=sys.stderr,
+        )
+        return 1
+    result = subprocess.run(
+        [str(OPENCLAW_BIN), command] + args,
+        check=False,
+    )
+    return result.returncode
+
+
+def main() -> int:
+    if len(sys.argv) < 2 or sys.argv[1] in ('-h', '--help', 'help'):
+        print_help()
+        return 0
+
+    command = sys.argv[1]
+    args = sys.argv[2:]
+
+    # Version / meta commands
+    if command == '--version' or command == '-V':
+        print('Kali 1.0.0-dev (Phase 1, Week 1)')
+        return 0
+
+    # Native dispatch
+    if command in NATIVE_COMMANDS:
+        return run_native(command, args)
+
+    # Legacy fallback
+    return forward_to_openclaw(command, args)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

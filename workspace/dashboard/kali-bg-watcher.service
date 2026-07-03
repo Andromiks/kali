@@ -1,0 +1,13 @@
+[Unit]
+Description=Kali Background Task Watcher
+After=network.target
+
+[Service]
+Type=simple
+User=kali
+ExecStart=/bin/bash /home/kali/.openclaw/workspace/dashboard/bg_task_watcher.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

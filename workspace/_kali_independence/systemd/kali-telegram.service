@@ -1,0 +1,25 @@
+[Unit]
+Description=Kali Telegram Bot (native — replaces OpenClaw Telegram channel)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/kali/.kali/bin/kali telegram run
+Restart=always
+RestartSec=10
+# Only kill the main process (the long-poll daemon), not children.
+# Children are reply-handler grandchildren that must finish their work
+# even if we restart the service.
+KillMode=process
+KillSignal=SIGTERM
+TimeoutStopSec=15
+StandardOutput=append:/home/kali/.kali/telegram/service.log
+StandardError=append:/home/kali/.kali/telegram/service.log
+Environment=HOME=/home/kali
+Environment=TMPDIR=/tmp
+Environment=PATH=/home/kali/.local/bin:/home/kali/.npm-global/bin:/home/kali/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

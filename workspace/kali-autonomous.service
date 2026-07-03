@@ -1,0 +1,16 @@
+[Unit]
+Description=Kali Autonomous Core - Always Working AI
+After=network.target
+
+[Service]
+Type=simple
+User=kali
+WorkingDirectory=/home/kali/.openclaw/workspace
+ExecStart=/usr/bin/python3 /home/kali/.openclaw/workspace/kali_autonomous_core.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/kali/.openclaw/workspace/kali_autonomous.log
+StandardError=append:/home/kali/.openclaw/workspace/kali_autonomous.log
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Kali Durable Task Retry Daemon
+After=network.target kali-bg-watcher.service
+
+[Service]
+Type=simple
+User=kali
+ExecStart=/usr/bin/python3 /home/kali/.openclaw/workspace/kali_durable_retry_daemon.py --interval 15
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

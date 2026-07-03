@@ -1,0 +1,38 @@
+# Keep the Docker build context small and free of local state.
+.git
+**/.git
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/node_modules
+**/.DS_Store
+
+# Local runtime state — must NOT bake into the image (created at runtime / by wizard)
+workspace/dashboard/auth.db
+workspace/dashboard/auth.db-journal
+workspace/dashboard/secrets.json
+workspace/dashboard/sessions/
+workspace/dashboard/logs/
+**/*.db
+**/*.db-journal
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite
+**/*.sqlite3
+
+# Personal data (never ships)
+MDFiles/
+agents/main/sessions/
+workspace/memory_archive/
+workspace/backups/
+workspace/generated_images/
+workspace/logs/
+workspace/cache/
+
+# Build artifacts
+*.tar.gz
+*.bak
+*.swp
+
+# The browser profile clone (huge, irrelevant to the dashboard)
+browser/openclaw/user-data/

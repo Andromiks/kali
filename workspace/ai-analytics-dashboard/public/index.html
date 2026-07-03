@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Analytics Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Analytics Dashboard</h1>
+        <div class="chart-container">
+            <canvas id="toolUsageChart"></canvas>
+        </div>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>Active Scans</h3>
+                <p id="activeScans">0</p>
+            </div>
+            <div class="metric-card">
+                <h3>Security Events</h3>
+                <p id="securityEvents">0</p>
+            </div>
+            <div class="metric-card">
+                <h3>Tool Usage</h3>
+                <p id="toolUsage">0 tools</p>
+            </div>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>

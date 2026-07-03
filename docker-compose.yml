@@ -1,0 +1,50 @@
+# ──────────────────────────────────────────────────────────────────────────
+# Kali — Docker Compose (Kali Linux based)
+#
+# One command to run Kali:
+#
+#     docker compose up -d
+#
+# Open http://localhost:8081 in a browser. The setup wizard walks you
+# through the rest.
+#
+# Your data (login, settings, memories, chat history) lives in the
+# kali_data volume. It SURVIVES `docker compose down` and rebuilds.
+# Wipe everything and start fresh:
+#     docker compose down -v
+#
+# @author Andromiks (https://github.com/Andromiks)
+# @project Kali — https://github.com/Andromiks/kali
+# ──────────────────────────────────────────────────────────────────────────
+services:
+  kali:
+    build: .
+    image: kali:latest
+    container_name: kali
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+
+    # All persistent state lives in one volume. The entrypoint symlinks
+    # settings.json, secrets.json, auth.db, chat_sessions, logs, and the
+    # memory database into /data on startup.
+    volumes:
+      - kali_data:/data
+
+    environment:
+      # Container is on Kali Linux. The dashboard detects this via
+      # KALI_IN_DOCKER=1 (set in the Dockerfile) and adjusts paths.
+      #
+      # If you run Ollama on the HOST machine (outside Docker), reach it
+      # via host.docker.internal. Set this in the setup wizard's
+      # AI Provider step:
+      #     http://host.docker.internal:11434
+      - KALI_IN_DOCKER=1
+
+    # Lets the container reach host services (e.g. host Ollama) via
+    # host.docker.internal on Linux too (it works natively on Mac/Windows).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  kali_data:

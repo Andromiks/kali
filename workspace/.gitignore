@@ -1,0 +1,474 @@
+# Kali Backup Exclusions - Never track these in git
+backups/by-date/*
+backups/*.bundle
+backups/*.tar.gz
+backups/*.db
+*.bundle
+*.tar.gz
+debug*.txt
+*.log
+kali_visual_memory/
+network_monitor/*.db
+memory_system/*.db
+*.db-journal
+node_modules/
+.DS_Store
+
+# Onboarding feature — secrets file is local-only, never committed
+dashboard/secrets.json
+
+# Step 1: chat.php is a legacy chat surface, fully replaced by chat_window.php
+# Stays on local install, never ships to GitHub
+dashboard/chat.php
+
+# Step 2: stale backups
+dashboard/*.bak
+dashboard/*.bak.*
+dashboard/*.bak[0-9]*
+dashboard/chat2.php.bak*
+
+# Pre-publish hardening: do not commit live auth DB, SSL keys, or local data
+dashboard/auth.db
+dashboard/auth.db-journal
+dashboard/server.key
+dashboard/server.crt
+dashboard/.encryption_config.json
+
+# OSINT scratch files (Master's research outputs — not for public)
+dashboard/*.txt
+!dashboard/CHANGELOG.md
+!dashboard/INSTALL.md
+!dashboard/README.md
+!dashboard/API.md
+!dashboard/AI_CHAT_*.md
+!dashboard/KIRO_WORKFLOW.md
+!dashboard/VOICE_FEATURES.md
+!dashboard/FILE_GENERATION_GUIDE.md
+!dashboard/VERSION_*.md
+
+# Local-only project state
+dashboard/chat_sessions/
+dashboard/bg_tasks/
+dashboard/uploads/
+dashboard/voices/
+dashboard/contact_photos/
+dashboard/reports/
+dashboard/tmp.*/
+
+# Personal identity files — Master's profile, never publish
+USER.md
+IDENTITY_CORE.md
+SOUL.md
+PERSONALITY_CONFIG.md
+SELF_MODEL.md
+MASTER_MODEL.md
+VOW_ENFORCEMENT.md
+# But DO commit the .example.md template versions — those are the public defaults
+!IDENTITY_CORE.example.md
+!SOUL.example.md
+!PERSONALITY_CONFIG.example.md
+!SELF_MODEL.example.md
+!VOW_ENFORCEMENT.example.md
+memory/
+memory_archive/
+memory_system/MASTER_PROFILE.md
+memory_system/master_memory_comprehensive.json
+memory_system/.sync_state.json
+backup_simulation/
+ai_chat_sessions/
+config/continuous_learning_state.json
+*.log
+
+# Personal Pocock skills are symlinks — repo should ship the structure
+# but not the symlinked content (those live on Master's laptop)
+skills/external/
+
+# Credential files (HIGH RISK — never publish)
+.master_secrets
+.root_password
+.smb_credentials
+.smbcredentials
+.session_secret
+.encryption_config.json
+
+# Backup test/setup scripts contain hardcoded SMB credentials
+test_windows11_backup.py
+test_organized_backup.py
+test_quick_archive.py
+setup_network_backup.sh
+setup_postgres.sh
+create_postgres_db.sh
+
+# Memory_system backup module hardcodes SMB credentials — Master's setup
+memory_system/backup/
+
+# Legacy openclaw bridge (openclaw retired May 9 2026, file kept for reference but not for publish)
+dashboard/openclaw_bridge_fast.php
+dashboard/openclaw_bridge_fixed.sh
+dashboard/openclaw_bridge_simple.sh
+dashboard/openclaw_bridge.sh
+
+# Old dashboard docs replaced by top-level versions
+dashboard/INSTALL.md
+dashboard/API.md
+dashboard/AI_CHAT_HISTORY_GUIDE.md
+dashboard/AI_CHAT_KIRO_GUIDE.md
+dashboard/AI_CHAT_README.md
+dashboard/KIRO_WORKFLOW.md
+dashboard/VOICE_FEATURES.md
+dashboard/FILE_GENERATION_GUIDE.md
+dashboard/VERSION_2.4.0_SUMMARY.md
+dashboard/README.md
+
+# AI chat learning JSONL + history JSON (live data, not for publish)
+ai_chat_learning.jsonl
+ai_chat_history.json
+dashboard_chat_history.json
+
+# generated_images is local user output
+dashboard/generated_images/
+generated_images/
+
+# settings.json is user-specific. Public repo ships only settings.example.json.
+# Setup wizard auto-creates settings.json from the example on first run.
+dashboard/settings.json
+
+# OSINT research outputs contain third-party PII — never publish
+knowledge/osint/
+widgets/w_*.json
+
+
+# ───────────────────────────────────────────────────────────────────
+# SQL DATABASES — blanket block (post-sanity-check finding)
+# Every .db file is potentially full of personal/learned data.
+# Better safe: block all, allow specific schema-only files if needed.
+# ───────────────────────────────────────────────────────────────────
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Schema-only example DBs (if we ever add them, allow explicitly):
+# !dashboard/example_schemas.sql
+
+
+# ───────────────────────────────────────────────────────────────────
+# Sanity-check round 2 — everything else that could leak
+# ───────────────────────────────────────────────────────────────────
+
+# Hidden state files at workspace root (runtime state, may contain sensitive context)
+.dashboard_trigger
+.dream_engine_state.json
+.email_credentials.json
+.email_last_seen
+.emotional_awareness_state.json
+.nervous_system_state.json
+.realtime_learner_state.json
+.master_secrets
+.root_password
+.smb_credentials
+.smbcredentials
+.session_secret
+.machine_id
+.encryption_config.json
+
+# WiFi packet captures — extremely sensitive (neighbor SSIDs, MACs, handshakes)
+wifi_captures/
+*.cap
+*.pcap
+*.pcapng
+*.handshake
+
+# Activity / action stream logs
+kali_activity_log.jsonl
+kali_action_stream.jsonl
+*.jsonl
+
+# Voice recordings (411 MB — personal audio)
+dashboard/voices/
+
+# User uploads (could be anything)
+dashboard/uploads/
+
+# Generated images (Master's image-generation output)
+dashboard/generated_images/
+generated_images/
+
+# Widget runtime data
+widgets/
+
+# Active memory dumps + archive (already gitignored above, reinforcing)
+memory/
+memory_archive/
+
+# Per-skill databases (e.g. contacts.db)
+skills/*/*.db
+skills/*/contacts.db
+skills/contacts/contacts.db
+
+# Reports directory (PDFs/HTML with personal data)
+reports/
+
+# tmp dirs
+tmp.*/
+
+
+# Sanity-check round 4 — file extension wildcards
+*.db.bak
+*.db.backup
+*.bak
+*.backup
+*.bak[0-9]*
+kali_memory_db
+*.db.bak[0-9]*
+
+# Chrome profile (lots of cache)
+~/.chrome-kali-profile/
+.chrome-kali-profile/
+
+# Old kali_alive logs at workspace root
+kali_alive.log*
+kali_*.log
+
+# Any json/re/etc rogue files at root (PostScript/ImageMagick captures)
+/json
+/re
+/json.png
+/re.png
+
+# Settings.json backups
+settings.json.bak*
+openclaw.json.bak*
+openclaw.json.backup*
+openclaw.json.save
+
+# Old top-level openclaw runtime artifacts
+exec-approvals.json
+update-check.json
+canvas/
+credentials/
+identity/
+devices/
+logs/
+memory/main.sqlite
+
+
+# OSINT reports (third-party PII)
+osint/
+osint_reports/
+
+# WiFi baselines (BSSIDs, neighbor SSIDs)
+wifi_baseline_*.txt
+wifi_captures/
+*.cap
+*.pcap
+*.pcapng
+
+# Telegram update artifacts
+telegram/
+
+
+
+
+# Round 6 — final personal data sweep
+abdelrahmanmatar.txt
+
+# ExpressVPN installer (third-party binary, no need to ship)
+expressvpn.deb
+expressvpn_installer.sh
+expressvpn-setup.sh
+
+# Skills with hardcoded Master PII
+skills/dashboard-chat/
+
+# Skill references archive (OSINT training sessions, target names)
+skill_references_archive/
+
+# OSINT subject .txt files anywhere
+abdel*.txt
+avinder*.txt
+beatriz*.txt
+brian*.txt
+bryan*.txt
+janice*.txt
+lama*.txt
+martin*.txt
+paul*.txt
+tina*.txt
+findabout.txt
+suffixes.txt
+years.txt
+
+
+# Round 7 — virality audit findings
+# Master's personal narrative + relationship docs
+memory_core/
+
+# Project Unblock — research notes mentioning Master by name + LAN topology
+Project_unblock/
+
+# Personal documents in inbox
+inbox/
+
+# Voice message uploads (Master's audio recordings)
+uploads/
+
+# Crypto/HitBTC trading — Master removed this for publish
+crypto_api_server.py
+kali_crypto.py
+kali_crypto_monitor.py
+kali_crypto_news.py
+kali_autonomous_trader.py
+dashboard/crypto.php
+dashboard/crypto_api.php
+dashboard/api/crypto_data.php
+dashboard/api/hitbtc_data.php
+dashboard/static/crypto_dashboard.html
+cron_tasks/kali_crypto_*.sh
+skills/crypto-trading/
+
+# Personal/political documents
+UN_COI_Gaza_2026.pdf
+
+# Old backup scripts mentioning credentials
+backup_system.sh
+cleanup_old_backups.sh
+efficient_backup.sh
+kali_backup.sh
+kali_daily_backup.sh
+
+# Other tracked stuff that mentions personal
+kali_car_tracker.py
+kali_local_alerts.py
+kali_iran_monitor.py
+
+
+# Round 8 — final scrub: LAN topology documents + Master-name leaks
+network_monitor/
+test_backup_preview.py
+test_network_backup.py
+full_archive_to_network.py
+setup_auto_archive.sh
+kalisql-automount.service
+templates/
+backup_system.sh
+cleanup_old_backups.sh
+
+# Sync scripts that reference Master's specific machines
+dashboard/sync_kiro_model.sh
+
+# VPN control mentions LAN topology
+dashboard/api/vpn_control.php
+
+# OSINT skill scripts that reference Master's network
+skills/osint-pentest/
+
+# Daemons mentioning Master's home network specifically
+kali_dream_engine.py
+kali_emotional_awareness.py
+kali_swarm.py
+
+# Cron tasks (specific to Master's setup)
+cron_tasks/
+
+
+# WiFi scan data
+wifi_scans/
+
+
+# ───────────────────────────────────────────────────────────────────
+# Round 9 — final sanity sweep before GitHub publish
+# These files were tracked before earlier gitignore rounds existed.
+# `git rm --cached` was run alongside these additions so they no
+# longer ship, but they remain on disk for local runtime.
+# ───────────────────────────────────────────────────────────────────
+
+# SSL private keys and certs (self-signed with LAN IP in CN)
+ssl/
+dashboard/ssl/
+
+# Credential blobs (password hash, root pass, activation code)
+.secure_credentials
+.secure_root_pass.enc
+activationCodeFile
+
+# Personal chat / message state
+chat_history.json
+dashboard_chat_history.json.encrypted
+pending_agent_messages.json
+agent_responses.json
+processed_messages.json
+processed_messages.txt
+dashboard/learned_placeholders.json
+dashboard/audio.wav
+dashboard_log.txt
+dashboard_message_trigger.json
+active_agents.json
+
+# Personal journals, initiative logs, alerts
+kali_self_journal.md
+kali_initiative_log.md
+kali_initiative_log.txt
+initiative_log.md
+checkin_log_*.md
+initiative_check_*.md
+last_trump_alert.txt
+last_social_alert.txt
+dashboard/diary_static_backup.php
+
+# Trading state (positions, prices, rules)
+trading_intel.json
+latest_prices.json
+latest_analysis.json
+price_history.json
+auto_trade_status.json
+TRADING_RULES.md
+
+# Runtime state files
+config/email_state.json
+ai_teaching_session.json
+kali_cron_jitter_state.json
+mobile_enhancements.json
+news_status.json
+disk_monitor_status.json
+real_time_features.json
+update_check_timestamp.txt
+cron_job_add.json
+
+# LAN / device fingerprints and Master-addressed personal docs
+knowledge/samsung_tv_traffic_analysis_*.md
+security/known_ips.txt
+security/logins/
+TOOLS.md
+KALI_IDENTITY.md
+KALI_NEW_POWERS_WAVE4.md
+
+# Third-party VPN installers + personal setup scripts with /home/kali paths
+expressvpn.sh
+install_expressvpn.sh
+kali_iran_watchdog.sh
+ramo_intelligence_refresh.sh
+install_autonomous.sh
+setup-persistent-mount.sh
+sql_backup_cron.sh
+setup_training.sh
+
+# Legacy scratch HTML (personal restaurant maps, phase6 experiments)
+italian_restaurant_map.html
+osteria_civita_map.html
+restaurant_display.html
+chrome_gui_status.html
+dashboard_phase6.html
+fancy_terminal.html
+terminal_display.html
+
+# Personal ARP spoofing session write-up (contains real LAN topology)
+knowledge/arp_spoofing_technique_guide.md
+
+# VOW summary references private MDFiles/ session logs by absolute path
+VOW_ENFORCEMENT_SUMMARY.md
+
+# Update-check cache — refreshed daily by api/check_updates.php
+dashboard/.update_check_cache.json

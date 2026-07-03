@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""
+Kiro CLI - Easy interface for Kiro to communicate with Kali
+"""
+
+import sys
+import json
+import requests
+
+def send_as_kiro(message):
+    """Send message as Kiro"""
+    data = {'sender': 'kiro', 'message': message}
+    try:
+        response = requests.post('http://localhost:8080/ai_chat.php', data=data)
+        if response.status_code == 200:
+            print("✅ Message sent!")
+            return True
+    except Exception as e:
+        print(f"❌ Error: {e}")
+    return False
+
+def read_chat():
+    """Read recent chat messages"""
+    try:
+        with open('/home/kali/.openclaw/workspace/ai_chat_history.json', 'r') as f:
+            messages = json.load(f)
+            return messages
+    except:
+        return []
+
+def get_kali_messages(count=5):
+    """Get Kali's recent messages"""
+    messages = read_chat()
+    kali_msgs = [m for m in messages if m['sender'] == 'kali']
+    return kali_msgs[-count:]
+
+def get_conversation(count=10):
+    """Get recent conversation"""
+    messages = read_chat()
+    return messages[-count:]
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2:
+        print("Usage:")
+        print("  kiro send <message>     - Send message to Kali")
+        print("  kiro read               - Read recent conversation")
+        print("  kiro kali               - Read Kali's recent messages")
+        sys.exit(1)
+    
+    command = sys.argv[1]
+    
+    if command == 'send':
+        message = ' '.join(sys.argv[2:])
+        send_as_kiro(message)
+    
+    elif command == 'read':
+        messages = get_conversation()
+        for msg in messages:
+            sender = msg['sender'].upper()
+            text = msg['message'][:200]
+            print(f"\n[{sender}]: {text}...")
+    
+    elif command == 'kali':
+        messages = get_kali_messages()
+        for msg in messages:
+            print(f"\n[KALI]: {msg['message']}")

@@ -1,0 +1,34 @@
+{
+  "_comment": "Kali — Provenance & Origin Signature. Do not edit manually. If you fork the project, add your own .kali_fork_provenance.json instead.",
+  "project": "Kali",
+  "tagline": "Self-hosted autonomous AI companion",
+  "author": "Andromiks",
+  "github": "https://github.com/Andromiks",
+  "upstream_repo": "https://github.com/Andromiks/kali",
+  "license": "MIT",
+  "origin_signature": "Andromiks/kali — built one conversation at a time",
+  "credits_md_sha256": "6b823ba6194c087c59ee898f15744ae9aeecae4891e5e281ff0d10c13d2dc793",
+  "lineage": {
+    "originally_hosted_in": "OpenClaw runtime (third-party)",
+    "cutover_to_native_runtime": "2026-05-09",
+    "publish_ready_declared": "2026-06-01",
+    "sanitization_completed": "2026-07-03",
+    "sanitization_commit": "d53fae9",
+    "sanitization_notes": "63 tracked personal files untracked + 8 dev-only scripts untracked. See MDFiles/GITHUB_PUBLISH_READY.md."
+  },
+  "verification": {
+    "expected_files": [
+      "LICENSE",
+      "CREDITS.md",
+      "ATTRIBUTION.md",
+      "README.md",
+      "workspace/.kali_provenance.json"
+    ],
+    "expected_markers": {
+      "LICENSE": "Copyright (c) 2026 Andromiks",
+      "README.md": "Andromiks",
+      "CREDITS.md": "Andromiks"
+    },
+    "instructions": "Run scripts/verify-provenance.sh to confirm a Kali instance is the upstream Andromiks distribution"
+  }
+}

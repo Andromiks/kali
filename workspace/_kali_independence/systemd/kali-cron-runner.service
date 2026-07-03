@@ -1,0 +1,20 @@
+[Unit]
+Description=Kali Cron Runner (native — replaces OpenClaw gateway scheduler)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/kali/.kali/bin/kali cron-runner run
+Restart=always
+RestartSec=10
+KillMode=process
+StandardOutput=append:/home/kali/.kali/cron/service.log
+StandardError=append:/home/kali/.kali/cron/service.log
+Environment=HOME=/home/kali
+Environment=TMPDIR=/tmp
+Environment=PATH=/home/kali/.local/bin:/home/kali/.npm-global/bin:/home/kali/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

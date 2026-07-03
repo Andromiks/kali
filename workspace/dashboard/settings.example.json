@@ -1,0 +1,42 @@
+{
+  "setup": {
+    "completed": false,
+    "completed_at": null,
+    "last_step": 1,
+    "version": "1.0"
+  },
+  "search": {
+    "engine_type": "searxng",
+    "base_url": "http://127.0.0.1:8888",
+    "options": {
+      "format": "json",
+      "engines": "duckduckgo,bing"
+    }
+  },
+  "ai_providers": {
+    "ollama_local":             { "enabled": true,  "base_url": "http://127.0.0.1:11434" },
+    "ollama_host":              { "enabled": false, "base_url": "http://127.0.0.1:11434" },
+    "openai":                   { "enabled": false, "base_url": "https://api.openai.com/v1" },
+    "anthropic":                { "enabled": false, "base_url": "https://api.anthropic.com/v1" },
+    "openrouter":               { "enabled": false, "base_url": "https://openrouter.ai/api/v1" },
+    "custom_openai_compatible": { "enabled": false, "base_url": "" }
+  },
+  "messaging": {
+    "telegram": { "enabled": false, "chat_id": "" },
+    "whatsapp": { "enabled": false, "phone_number": "", "phone_number_id": "" },
+    "signal":   { "enabled": false, "phone_number": "", "cli_path": "/usr/local/bin/signal-cli" }
+  },
+  "services": {
+    "searxng":       { "base_url": "http://127.0.0.1:8888" },
+    "agent_browser": { "binary_path": "/usr/local/bin/agent-browser" },
+    "embeddings":    { "base_url": "http://127.0.0.1:11434", "model": "qwen3-embedding:8b" },
+    "comfyui":       { "base_url": "http://127.0.0.1:8188" },
+    "whisper_asr":   { "base_url": "http://127.0.0.1:6000" },
+    "piper_tts":     { "base_url": "http://127.0.0.1:5500" },
+    "imap":          { "host": "imap.example.com", "port": 993, "encryption": "ssl",      "username": "" },
+    "smtp":          { "host": "smtp.example.com", "port": 587, "encryption": "starttls", "username": "" }
+  },
+  "security": {
+    "allow_local_targets": true
+  }
+}

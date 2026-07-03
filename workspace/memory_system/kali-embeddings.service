@@ -1,0 +1,11 @@
+[Unit]
+Description=Kali Embeddings — embed new memory rows for semantic recall
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/kali/.openclaw/workspace/memory_system/kali_embeddings.py --embed-pending --table uc --limit 100
+ExecStartPost=/usr/bin/python3 /home/kali/.openclaw/workspace/memory_system/kali_embeddings.py --embed-pending --table cm --limit 100
+StandardOutput=append:/home/kali/.openclaw/workspace/kali_embeddings.service.log
+StandardError=append:/home/kali/.openclaw/workspace/kali_embeddings.service.log
+TimeoutStartSec=180

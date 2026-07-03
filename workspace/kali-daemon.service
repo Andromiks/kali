@@ -1,0 +1,16 @@
+[Unit]
+Description=Kali AI Daemon (Autonomy Core)
+After=network.target
+
+[Service]
+Type=simple
+User=kali
+WorkingDirectory=/home/kali/.openclaw/workspace
+ExecStart=/usr/bin/python3 /home/kali/.openclaw/workspace/kali_alive_daemon.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

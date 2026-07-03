@@ -1,0 +1,144 @@
+# ─── Kali — top-level .gitignore ───────────────────────────────────
+# Most rules live in workspace/.gitignore (where the actual project is).
+# This file blocks anything outside workspace/ that shouldn't ship.
+
+# Backup snapshots
+backups/
+*.bundle
+*.tar.gz
+
+# Local logs
+*.log
+debug*.txt
+
+# Pytest cache
+.pytest_cache/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor/IDE local state
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Kiro spec metadata that doesn't need to ship
+.kiro/specs/*/draft/
+.kiro/.cache/
+
+# OpenClaw legacy artifacts (the runtime was retired May 9, 2026)
+agents/
+_show_session.py
+
+# Shell shims
+.openclaw_dashboard_chat_*
+
+# Per-machine identifiers
+.machine_id
+*.session
+
+# ─── Pull in the workspace gitignore rules ─────────────────────────
+# Most of the real protection (secrets.json, auth.db, server.key, OSINT
+# files, memory archives, personal identity files) is enforced by
+# workspace/.gitignore.
+
+
+# ───────────────────────────────────────────────────────────────────
+# Sanity-check round 3 — top-level cleanup
+# ───────────────────────────────────────────────────────────────────
+
+# Legacy openclaw browser data — 126 MB of Chromium cache + ML models
+browser/
+
+# MDFiles are private working notes (Master + Kiro session logs, internal docs)
+# Some specific docs may go to a public docs/ folder later, but not the dump.
+MDFiles/
+
+# Cron run history — full LLM transcripts, very personal
+cron/
+
+# Subagent runs
+subagents/
+
+# Inbound media (user uploads, screenshots)
+media/
+
+# Telegram state files
+telegram/
+
+# Update-check artifacts
+update-check.json/
+
+# Show-session script and old runtime files
+_show_session.py
+.openclaw_dashboard_chat_*
+
+# All hidden config dirs at root (.kiro stays — that's our spec workflow)
+# But explicitly block agents/ which is openclaw runtime data
+agents/
+
+
+# Round 4 root-level cleanup
+json
+re
+*.ps
+*.png.tmp
+
+# Old logs
+logs/
+
+# Memory state at root
+memory/
+
+# Top-level openclaw artifacts
+canvas/
+credentials/
+identity/
+devices/
+exec-approvals.json
+update-check.json
+openclaw.json
+openclaw.json.bak*
+openclaw.json.backup*
+openclaw.json.save
+
+
+# ───────────────────────────────────────────────────────────────────
+# Round 9 — dev-only tools with embedded personal patterns
+# ───────────────────────────────────────────────────────────────────
+
+# package-for-test.sh embeds Master's personal PII scan list (real
+# names, phone number, email host, LAN IP, password strings used as
+# search terms). It's a developer-only script; not for the public repo.
+scripts/package-for-test.sh
+
+# Working session artifacts, kept locally, not for repo
+*.session
+.dashboard_trigger
+
+# Dev-VM testing tooling (hardcoded /home/kali paths, ties to the
+# untracked package-for-test.sh). Keep locally for the maintainer's
+# workflow; not for public consumers.
+scripts/start-test-server.sh
+scripts/test-vm-desktop/
+
+# Private Kiro hooks tied to Master's specific /home/kali/.openclaw path
+.kiro/hooks/sync-model-openclaw.kiro.hook
+
+# Retired Windows batch/PowerShell installers (hardcoded dev VM IP,
+# and superseded by Docker per HowToInstall.md)
+_archive/
+
+# Pre-migration backups of vow-protected identity files — the .example.md
+# templates ship for the public; these backups hold Master's original,
+# personalised versions.
+workspace/*.original-backup
+workspace/**/*.original-backup
